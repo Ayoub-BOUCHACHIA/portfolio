@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-background: #070b12;
+  --color-zellige-navy: #070b12;
+  --color-zellige-surface: #0a111f;
+  --color-zellige-cyan: #22d3ee;
+  --color-zellige-brass: #d4a373;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  scroll-padding-top: 7rem;
+  background-color: #070b12;
+  color: #f8fafc;
+}
+
+body {
+  background-color: #070b12;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(34, 211, 238, 0.26);
+  color: #ecfeff;
+}
+
+/*
+ * Algerian Zellige geometric tessellation (8-pointed Rub el Hizb star + interlocking lattice)
+ * Pure inline SVG background-image at low opacity (0.06 - 0.075)
+ */
+.bg-zellige-hero {
+  background-size: 84px 84px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke-width='0.9'%3E%3Crect x='24' y='24' width='36' height='36' stroke='%2322D3EE' stroke-opacity='0.075'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)' stroke='%23D4A373' stroke-opacity='0.068'/%3E%3Cpolygon points='42,30 45.5,38.5 54,42 45.5,45.5 42,54 38.5,45.5 30,42 38.5,38.5' stroke='%2322D3EE' stroke-opacity='0.065'/%3E%3Ccircle cx='42' cy='42' r='2.2' stroke='%23D4A373' stroke-opacity='0.07'/%3E%3Cpath d='M0 42H16.5M67.5 42H84M42 0V16.5M42 67.5V84' stroke='%2322D3EE' stroke-opacity='0.05'/%3E%3Cpath d='M0 14L14 0M70 0L84 14M0 70L14 84M70 84L84 70' stroke='%23D4A373' stroke-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Finer Zellige watermark revealed softly inside interactive glass cards on hover */
+.bg-zellige-card {
+  background-size: 64px 64px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='0.8'%3E%3Crect x='18' y='18' width='28' height='28' stroke='%2322D3EE' stroke-opacity='0.065'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' stroke='%23D4A373' stroke-opacity='0.06'/%3E%3Cpath d='M0 32H12.2M51.8 32H64M32 0V12.2M32 51.8V64' stroke='%2322D3EE' stroke-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Subtle micro-grid for technical telemetry canvases (live.architecture.dag) */
+.bg-dag-canvas {
+  background-size: 42px 42px;
+  background-image:
+    radial-gradient(circle, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212, 163, 115, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -16px, 0) scale(1.05);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Hide horizontal scrollbar on compact filter bars if needed on very narrow screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
