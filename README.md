@@ -27,3 +27,17 @@ npm run typecheck
 npm run build
 npm run start
 ```
+
+## GitHub Actions CI/CD (Vercel)
+
+`.github/workflows/deploy.yml` runs `npm ci`, `npm run typecheck`, `vercel build`, and `vercel deploy --prebuilt`:
+
+- **Pull Requests to `main`:** builds and deploys a Vercel Preview environment and comments the preview URL on the PR.
+- **Pushes to `main` (or manual `workflow_dispatch`):** builds and deploys to Vercel Production.
+
+Configure these three repository secrets under **GitHub Repository -> Settings -> Secrets and variables -> Actions**:
+
+- `VERCEL_TOKEN` - Personal access token created at `https://vercel.com/account/tokens`
+- `VERCEL_ORG_ID` - Your Vercel Team / Org ID
+- `VERCEL_PROJECT_ID` - Your Vercel Project ID
+
