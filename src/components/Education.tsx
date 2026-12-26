@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Globe, GraduationCap, MapPin } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/SpotlightCard";
@@ -44,23 +45,37 @@ export function Education() {
                 }
                 className="p-6"
               >
-                <article className="flex h-full flex-col justify-between gap-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#D4A373]/30 bg-[#D4A373]/10 px-3 py-1 font-mono text-xs font-semibold text-[#F3D5B5]">
-                      <GraduationCap
-                        className="h-3.5 w-3.5 text-[#D4A373]"
-                        aria-hidden="true"
+                <article className="flex h-full flex-col justify-between gap-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-14 items-center justify-center rounded-xl border border-white/10 bg-[#070B12]/85 px-3.5 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-colors duration-300 group-hover:border-[#22D3EE]/30 sm:h-[60px] sm:px-4">
+                      <Image
+                        src={edu.logo.src}
+                        alt={edu.logo.alt}
+                        width={edu.logo.width}
+                        height={edu.logo.height}
+                        unoptimized={edu.logo.src.endsWith(".svg")}
+                        style={{ width: "auto" }}
+                        className="h-9 object-contain sm:h-10"
                       />
-                      <span>{edu.year}</span>
-                    </span>
+                    </div>
 
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300/85">
-                      <MapPin
-                        className="h-3.5 w-3.5 text-[#D4A373]/80"
-                        aria-hidden="true"
-                      />
-                      <span>{edu.location}</span>
-                    </span>
+                    <div className="flex flex-col items-end gap-1.5">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#D4A373]/30 bg-[#D4A373]/10 px-3 py-1 font-mono text-xs font-semibold text-[#F3D5B5]">
+                        <GraduationCap
+                          className="h-3.5 w-3.5 text-[#D4A373]"
+                          aria-hidden="true"
+                        />
+                        <span>{edu.year}</span>
+                      </span>
+
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300/85">
+                        <MapPin
+                          className="h-3.5 w-3.5 text-[#D4A373]/80"
+                          aria-hidden="true"
+                        />
+                        <span>{edu.location}</span>
+                      </span>
+                    </div>
                   </div>
 
                   <div>

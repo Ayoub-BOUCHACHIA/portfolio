@@ -98,6 +98,12 @@ export interface EducationItem {
   institution: string;
   location: string;
   year: string;
+  logo: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export interface LanguageItem {
@@ -665,24 +671,48 @@ export const portfolioData: PortfolioData = {
       institution: "CFA INSTA / INTAVI",
       location: "Paris, France",
       year: "2023",
+      logo: {
+        src: "/universities/cfa-insta.png",
+        alt: "CFA INSTA official logo",
+        width: 597,
+        height: 388,
+      },
     },
     {
       degree: "Master 1 in Data Science (Data, Algorithms, Analysis)",
       institution: "Universite Paris Cite",
       location: "Paris, France",
       year: "2022",
+      logo: {
+        src: "/universities/universite-paris-cite.svg",
+        alt: "Universite Paris Cite official logo",
+        width: 388,
+        height: 116,
+      },
     },
     {
       degree: "Master 2 in Intelligent Computer Systems",
       institution: "USTHB",
       location: "Algiers, Algeria",
       year: "2021",
+      logo: {
+        src: "/universities/usthb.svg",
+        alt: "USTHB official logo",
+        width: 2048,
+        height: 1947,
+      },
     },
     {
       degree: "Bachelor in Software Engineering & Information Systems",
       institution: "USTHB",
       location: "Algiers, Algeria",
       year: "2019",
+      logo: {
+        src: "/universities/usthb.svg",
+        alt: "USTHB official logo",
+        width: 2048,
+        height: 1947,
+      },
     },
   ],
 
