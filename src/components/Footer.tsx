@@ -31,14 +31,6 @@ export function Footer() {
               <div className="flex flex-wrap items-center gap-4">
                 {/* Scroll-Completed 8-Pointed Zellige Seal */}
                 <ContactZelligeStar />
-
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-3.5 py-1 font-mono text-xs text-[#34D399]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
-                  </span>
-                  <span>{profile.availability}</span>
-                </span>
               </div>
 
               <h2

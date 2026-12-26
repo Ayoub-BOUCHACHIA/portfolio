@@ -8,21 +8,9 @@ export function Hero() {
 
   const leftColumn = (
     <div>
-      <div className="flex flex-wrap items-center gap-2.5">
-        {profile.isAvailable ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0A111F]/80 px-3.5 py-1 font-mono text-xs text-slate-200 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
-            </span>
-            <span>{profile.availability}</span>
-          </span>
-        ) : null}
-      </div>
-
       <h1
         id="hero-display-heading"
-        className="mt-6 text-4xl font-bold tracking-tighter text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
+        className="text-4xl font-bold tracking-tighter text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
       >
         <span className="block">{profile.headlineTop}</span>
         <span className="mt-1.5 block bg-gradient-to-r from-[#22D3EE] via-cyan-200 to-[#E6C39E] bg-clip-text text-transparent">

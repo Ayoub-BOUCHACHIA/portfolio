@@ -115,8 +115,6 @@ export interface ProfileData {
   valueProposition: string;
   summary: string;
   location: string;
-  availability: string;
-  isAvailable: boolean;
   email: string;
   githubUrl: string;
   githubHandle: string;
@@ -154,8 +152,6 @@ export const portfolioData: PortfolioData = {
     summary:
       "Data Engineer based in Paris (Ile-de-France) with hands-on production ownership across Apache Superset platform engineering at Sully Group, Python/Django backend systems at Gymglish, automated ETL orchestration (NiFi, Airflow, dbt, Kafka), and containerized CI/CD infrastructure.",
     location: "Paris / Ile-de-France, France (Hybrid & Remote)",
-    availability: "Available for Data & Platform Engineering roles",
-    isAvailable: true,
     email: "ayoub.datasoft@gmail.com",
     githubUrl: "https://github.com/ayoub-bouchachia",
     githubHandle: "@ayoub-bouchachia",
