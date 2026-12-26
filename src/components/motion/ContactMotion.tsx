@@ -12,6 +12,7 @@ import { Check, Copy } from "lucide-react";
 import { Magnetic } from "@/components/SpotlightCard";
 import {
   SPRING_CRISP,
+  SPRING_LAYOUT,
   SPRING_SCROLL,
   useMotionPreferences,
 } from "@/components/motion/useMotionPreferences";
@@ -122,9 +123,14 @@ export function ContactZelligeStar() {
   );
 }
 
-export function ContactStageReveal({ children }: { children: ReactNode }) {
+function DesktopContactStage({
+  children,
+  shouldReduceMotion,
+}: {
+  children: ReactNode;
+  shouldReduceMotion: boolean;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const { shouldReduceMotion, isMobile } = useMotionPreferences();
 
   // Bottom-safe scroll window so 1.0 is guaranteed even on ultra-tall 1440p/4K viewports
   const { scrollYProgress } = useScroll({
@@ -136,7 +142,7 @@ export function ContactStageReveal({ children }: { children: ReactNode }) {
   const y = useTransform(smooth, [0, 1], [36, 0]);
   const scale = useTransform(smooth, [0, 1], [0.96, 1]);
   const opacity = useTransform(smooth, [0, 0.85], [0.18, 1]);
-  const rotateX = useTransform(smooth, [0, 1], [isMobile ? 0 : 4, 0]);
+  const rotateX = useTransform(smooth, [0, 1], [4, 0]);
 
   return (
     <div ref={stageRef} className="relative">
@@ -157,6 +163,30 @@ export function ContactStageReveal({ children }: { children: ReactNode }) {
         {children}
       </motion.div>
     </div>
+  );
+}
+
+export function ContactStageReveal({ children }: { children: ReactNode }) {
+  const { shouldReduceMotion, isMobile } = useMotionPreferences();
+
+  if (isMobile && !shouldReduceMotion) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={SPRING_LAYOUT}
+        className="relative"
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <DesktopContactStage shouldReduceMotion={shouldReduceMotion}>
+      {children}
+    </DesktopContactStage>
   );
 }
 
@@ -188,16 +218,16 @@ export function CopyEmailControl({ email }: { email: string }) {
       <p className="font-mono text-[10px] tracking-wider text-[#D4A373] uppercase">
         Direct Endpoint
       </p>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5">
-        <span className="font-mono text-xs font-medium text-white sm:text-sm">
+      <div className="mt-2.5 flex flex-col gap-2.5 sm:mt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <span className="truncate font-mono text-xs font-medium text-white sm:text-sm">
           {email}
         </span>
 
-        <Magnetic strength={0.2}>
+        <Magnetic strength={0.2} className="w-full sm:w-auto">
           <button
             type="button"
             onClick={handleCopyEmail}
-            className={`inline-flex h-9 min-w-[126px] items-center justify-center gap-1.5 rounded-full border px-3.5 font-mono text-xs font-medium transition-colors ${
+            className={`inline-flex h-9 w-full min-w-[126px] items-center justify-center gap-1.5 rounded-full border px-3.5 font-mono text-xs font-medium transition-colors sm:w-auto ${
               copied
                 ? "border-[#34D399]/50 bg-[#34D399]/15 text-emerald-200"
                 : "border-white/15 bg-[#0A111F] text-slate-200 hover:border-[#22D3EE]/50 hover:text-white"

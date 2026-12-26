@@ -15,6 +15,7 @@ import { SpotlightCard } from "@/components/SpotlightCard";
 import { TechLogo } from "@/components/TechIcons";
 import {
   SPRING_CRISP,
+  SPRING_LAYOUT,
   SPRING_SCROLL,
   useMotionPreferences,
 } from "@/components/motion/useMotionPreferences";
@@ -27,6 +28,7 @@ function ExperienceMilestone({
   isExpanded,
   onToggle,
   reduced,
+  isMobile,
 }: {
   item: ExperienceItem;
   index: number;
@@ -35,6 +37,7 @@ function ExperienceMilestone({
   isExpanded: boolean;
   onToggle: () => void;
   reduced: boolean;
+  isMobile: boolean;
 }) {
   // Normalized threshold along the 0..1 rail at which the beam reaches this milestone
   const threshold = total <= 1 ? 0 : (index / (total - 1)) * 0.82;
@@ -83,16 +86,16 @@ function ExperienceMilestone({
       <motion.span
         aria-hidden="true"
         style={reduced ? { opacity: 0.4 } : { opacity: haloOpacity, scale: beaconScale }}
-        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${
+        className={`pointer-events-none absolute top-[18px] -left-[32px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${
           item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
         }`}
       />
 
-      {/* Single Rail Beacon (No duplicate vertical line inside card) */}
+      {/* Single Rail Beacon (Exact sub-pixel alignment with left-[9px] mobile / left-[15px] desktop rail) */}
       <motion.span
         aria-hidden="true"
         style={reduced ? undefined : { scale: beaconScale }}
-        className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${
+        className={`absolute top-6 -left-[26px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${
           item.current
             ? "border-[#22D3EE] shadow-[0_0_14px_rgba(34,211,238,0.65)]"
             : "border-[#D4A373]/60"
@@ -107,8 +110,20 @@ function ExperienceMilestone({
       </motion.span>
 
       <motion.div
+        initial={
+          isMobile && !reduced ? { opacity: 0, y: 18 } : false
+        }
+        whileInView={
+          isMobile && !reduced ? { opacity: 1, y: 0 } : undefined
+        }
+        viewport={
+          isMobile && !reduced ? { once: true, amount: 0.08 } : undefined
+        }
+        transition={
+          isMobile && !reduced ? SPRING_LAYOUT : undefined
+        }
         style={
-          reduced
+          reduced || isMobile
             ? undefined
             : {
                 opacity: cardOpacity,
@@ -125,7 +140,7 @@ function ExperienceMilestone({
               ? "rgba(34, 211, 238, 0.13)"
               : "rgba(212, 163, 115, 0.11)"
           }
-          className="p-5 sm:p-6"
+          className="p-4 sm:p-6"
         >
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
@@ -250,7 +265,7 @@ export function ExperienceTimeline({
   experiences: ExperienceItem[];
 }) {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const { shouldReduceMotion } = useMotionPreferences();
+  const { shouldReduceMotion, isMobile } = useMotionPreferences();
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     "sully-group": true,
@@ -276,17 +291,17 @@ export function ExperienceTimeline({
       {/* Base Vertical Rail */}
       <div
         aria-hidden="true"
-        className="absolute top-2 bottom-2 left-[11px] w-[2px] rounded-full bg-white/10 sm:left-[15px]"
+        className="absolute top-2 bottom-2 left-[9px] w-[2px] rounded-full bg-white/10 sm:left-[15px]"
       />
 
       {/* Scroll-Linked Turquoise -> Brass Filling Beam (GPU scaleY) */}
       <motion.div
         aria-hidden="true"
         style={shouldReduceMotion ? { scaleY: 1 } : { scaleY: smoothProgress }}
-        className="absolute top-2 bottom-2 left-[11px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#22D3EE] via-cyan-300 to-[#D4A373] shadow-[0_0_14px_rgba(34,211,238,0.55)] sm:left-[15px]"
+        className="absolute top-2 bottom-2 left-[9px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#22D3EE] via-cyan-300 to-[#D4A373] shadow-[0_0_14px_rgba(34,211,238,0.55)] sm:left-[15px]"
       />
 
-      <ol className="space-y-6 pl-9 sm:pl-12">
+      <ol className="space-y-5 pl-7 sm:space-y-6 sm:pl-12">
         {experiences.map((item, idx) => (
           <ExperienceMilestone
             key={item.id}
@@ -297,6 +312,7 @@ export function ExperienceTimeline({
             isExpanded={Boolean(expandedIds[item.id])}
             onToggle={() => toggleExpanded(item.id)}
             reduced={shouldReduceMotion}
+            isMobile={isMobile}
           />
         ))}
       </ol>

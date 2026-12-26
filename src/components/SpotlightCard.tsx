@@ -26,6 +26,7 @@ export function SpotlightCard({
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     mouseX.set(event.clientX - rect.left);
     mouseY.set(event.clientY - rect.top);

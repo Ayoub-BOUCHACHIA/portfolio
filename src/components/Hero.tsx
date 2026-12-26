@@ -10,7 +10,7 @@ export function Hero() {
     <div>
       <h1
         id="hero-display-heading"
-        className="text-4xl font-bold tracking-tighter text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
+        className="text-3xl leading-[1.12] font-bold tracking-tighter text-white min-[400px]:text-4xl sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
       >
         <span className="block">{profile.headlineTop}</span>
         <span className="mt-1.5 block bg-gradient-to-r from-[#22D3EE] via-cyan-200 to-[#E6C39E] bg-clip-text text-transparent">
@@ -18,15 +18,15 @@ export function Hero() {
         </span>
       </h1>
 
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200/90 sm:text-lg">
+      <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-200/90 sm:mt-6 sm:text-lg">
         {profile.valueProposition}
       </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3.5">
-        <Magnetic strength={0.18}>
+      <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+        <Magnetic strength={0.18} className="w-full sm:w-auto">
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#22D3EE] px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.28)] transition-all hover:bg-cyan-300 hover:shadow-[0_0_36px_rgba(34,211,238,0.45)]"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#22D3EE] px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.28)] transition-all hover:bg-cyan-300 hover:shadow-[0_0_36px_rgba(34,211,238,0.45)] sm:w-auto"
           >
             <span>View Architectures</span>
             <ArrowRight
@@ -36,10 +36,10 @@ export function Hero() {
           </a>
         </Magnetic>
 
-        <Magnetic strength={0.18}>
+        <Magnetic strength={0.18} className="w-full sm:w-auto">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0A111F]/75 px-6 py-3 text-sm font-medium text-slate-200 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#22D3EE]/40 hover:bg-[#0A111F] hover:text-white"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-[#0A111F]/75 px-6 py-3 text-sm font-medium text-slate-200 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#22D3EE]/40 hover:bg-[#0A111F] hover:text-white sm:w-auto"
           >
             <Mail className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
             <span>Contact Me</span>
@@ -47,22 +47,25 @@ export function Hero() {
         </Magnetic>
       </div>
 
-      <div className="mt-9 border-t border-white/10 pt-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4A373]/25 bg-[#D4A373]/[0.07] px-3 py-1 font-mono text-xs text-slate-200">
-          <MapPin className="h-3.5 w-3.5 text-[#D4A373]" aria-hidden="true" />
+      <div className="mt-8 border-t border-white/10 pt-5 sm:mt-9 sm:pt-6">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#D4A373]/25 bg-[#D4A373]/[0.07] px-3 py-1.5 font-mono text-[11px] leading-snug text-slate-200 sm:rounded-full sm:py-1 sm:text-xs">
+          <MapPin
+            className="h-3.5 w-3.5 shrink-0 text-[#D4A373]"
+            aria-hidden="true"
+          />
           <span>{profile.location}</span>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-1 gap-2 min-[390px]:grid-cols-3 sm:gap-3">
           {profile.heroMetrics.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-xl border border-white/10 bg-[#0A111F]/60 px-3 py-2.5 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0A111F]/60 px-3 py-2.5 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] min-[390px]:block min-[390px]:px-2.5 sm:px-3"
             >
               <p className="font-mono text-xs font-semibold text-white sm:text-sm">
                 {metric.value}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-300/80">
+              <p className="text-[11px] leading-tight text-slate-300/80 min-[390px]:mt-0.5">
                 {metric.label}
               </p>
             </div>

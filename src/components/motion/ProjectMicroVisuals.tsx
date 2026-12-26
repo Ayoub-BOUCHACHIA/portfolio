@@ -25,21 +25,21 @@ function SupersetChartVisual({ reduced }: { reduced: boolean }) {
         ];
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#070B12]/85 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="rounded-xl border border-white/10 bg-[#070B12]/85 p-3.5 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
-          <TechLogo icon="superset" className="h-4 w-4" />
-          <span className="font-mono text-[11px] font-semibold text-slate-200">
-            superset.query_profiler (p95 latency)
+          <TechLogo icon="superset" className="h-4 w-4 shrink-0" />
+          <span className="font-mono text-[10px] font-semibold text-slate-200 sm:text-[11px]">
+            superset.query_profiler (p95)
           </span>
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0A111F] p-0.5">
+        <div className="flex w-full items-center gap-1 rounded-lg border border-white/10 bg-[#0A111F] p-0.5 sm:w-auto">
           <button
             type="button"
             onClick={() => setMode("optimized")}
             aria-pressed={mode === "optimized"}
-            className={`rounded-md px-2 py-0.5 font-mono text-[10px] transition-colors ${
+            className={`flex-1 rounded-md px-2 py-1 text-center font-mono text-[10px] transition-colors sm:flex-none sm:py-0.5 ${
               mode === "optimized"
                 ? "bg-[#22D3EE]/20 text-[#22D3EE]"
                 : "text-slate-300/80 hover:text-white"
@@ -51,7 +51,7 @@ function SupersetChartVisual({ reduced }: { reduced: boolean }) {
             type="button"
             onClick={() => setMode("baseline")}
             aria-pressed={mode === "baseline"}
-            className={`rounded-md px-2 py-0.5 font-mono text-[10px] transition-colors ${
+            className={`flex-1 rounded-md px-2 py-1 text-center font-mono text-[10px] transition-colors sm:flex-none sm:py-0.5 ${
               mode === "baseline"
                 ? "bg-[#D4A373]/25 text-[#F3D5B5]"
                 : "text-slate-300/80 hover:text-white"
@@ -65,8 +65,8 @@ function SupersetChartVisual({ reduced }: { reduced: boolean }) {
       {/* GPU scaleX bars instead of layout-triggering width animations */}
       <div className="mt-3.5 space-y-2.5">
         {bars.map((bar) => (
-          <div key={bar.label} className="flex items-center gap-3">
-            <span className="w-20 shrink-0 font-mono text-[10px] text-slate-300/85">
+          <div key={bar.label} className="flex items-center gap-2.5 sm:gap-3">
+            <span className="w-16 shrink-0 font-mono text-[10px] text-slate-300/85 sm:w-20">
               {bar.label}
             </span>
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
@@ -81,7 +81,7 @@ function SupersetChartVisual({ reduced }: { reduced: boolean }) {
                 }`}
               />
             </div>
-            <span className="w-14 text-right font-mono text-[10px] text-slate-200">
+            <span className="w-12 text-right font-mono text-[10px] text-slate-200 sm:w-14">
               {bar.ms}ms
             </span>
           </div>
@@ -102,18 +102,18 @@ function KubernetesPodVisual() {
   const current = pods[selectedPod] ?? pods[0];
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#070B12]/85 p-4">
-      <div className="flex items-center justify-between">
+    <div className="rounded-xl border border-white/10 bg-[#070B12]/85 p-3.5 sm:p-4">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <TechLogo icon="kubernetes" className="h-4 w-4" />
-          <span className="font-mono text-[11px] font-semibold text-slate-200">
+          <TechLogo icon="kubernetes" className="h-4 w-4 shrink-0" />
+          <span className="font-mono text-[10px] font-semibold text-slate-200 sm:text-[11px]">
             k8s.cluster.health
           </span>
         </div>
         <span className="font-mono text-[10px] text-[#34D399]">ALL READY</span>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
         {pods.map((pod, idx) => {
           const active = idx === selectedPod;
           return (
@@ -128,8 +128,8 @@ function KubernetesPodVisual() {
                   : "border-white/[0.08] bg-[#0A111F]/65 text-slate-200 hover:border-white/20"
               }`}
             >
-              <span className="font-mono text-[10px]">{pod.name}</span>
-              <span className="ml-1.5 flex items-center gap-1 font-mono text-[9px] text-[#34D399]">
+              <span className="truncate font-mono text-[10px]">{pod.name}</span>
+              <span className="ml-1.5 flex shrink-0 items-center gap-1 font-mono text-[9px] text-[#34D399]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
                 {pod.replicas}
               </span>
@@ -139,7 +139,7 @@ function KubernetesPodVisual() {
       </div>
 
       {current ? (
-        <div className="mt-3 flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0A111F]/65 px-3 py-2 font-mono text-[10px] text-slate-300">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-white/[0.08] bg-[#0A111F]/65 px-3 py-2 font-mono text-[10px] text-slate-300">
           <span>pod/{current.name}</span>
           <span className="text-[#E6C39E]">
             CPU {current.cpu} &middot; MEM {current.mem}

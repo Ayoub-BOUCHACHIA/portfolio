@@ -15,13 +15,13 @@ export function Footer() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-28 pt-20 pb-14 sm:pt-24"
+      className="relative scroll-mt-28 pt-14 pb-10 sm:pt-24 sm:pb-14"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ContactStageReveal>
           <SpotlightCard
             spotlightColor="rgba(34, 211, 238, 0.14)"
-            className="p-6 sm:p-10 lg:p-12"
+            className="p-5 sm:p-10 lg:p-12"
           >
           <div
             aria-hidden="true"
@@ -37,7 +37,7 @@ export function Footer() {
 
               <h2
                 id="contact-heading"
-                className="mt-5 text-3xl font-bold tracking-tighter text-white sm:text-4xl"
+                className="mt-4 text-2xl font-bold tracking-tighter text-white sm:mt-5 sm:text-4xl"
               >
                 Ready to scale your Data, ETL &amp; BI Infrastructure.
               </h2>
@@ -49,9 +49,9 @@ export function Footer() {
                 operations? Let&apos;s connect directly.
               </p>
 
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#D4A373]/25 bg-[#D4A373]/[0.07] px-3 py-1 font-mono text-xs text-slate-200">
+              <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#D4A373]/25 bg-[#D4A373]/[0.07] px-3 py-1.5 font-mono text-[11px] leading-snug text-slate-200 sm:rounded-full sm:py-1 sm:text-xs">
                 <MapPin
-                  className="h-3.5 w-3.5 text-[#D4A373]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#D4A373]"
                   aria-hidden="true"
                 />
                 <span>{profile.location}</span>
@@ -128,13 +128,16 @@ export function Footer() {
         </ContactStageReveal>
 
         {/* Bottom Signature Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center text-xs text-slate-400 sm:mt-12 sm:flex-row sm:pt-8 sm:text-left">
           <p className="font-mono">
             &copy; {new Date().getFullYear()} {profile.fullName}. Engineered in
             Paris.
           </p>
 
-          <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-start sm:gap-5"
+          >
             {navigation.map((item) => (
               <a
                 key={item.href}

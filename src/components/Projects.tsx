@@ -13,7 +13,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative scroll-mt-28 py-20 sm:py-24"
+      className="relative scroll-mt-28 py-14 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollSectionHeader
@@ -30,7 +30,7 @@ export function Projects() {
             <SpotlightCard
               key={project.id}
               spotlightColor="rgba(34, 211, 238, 0.12)"
-              className="bg-[#0A111F]/92 p-6 backdrop-blur-md sm:p-8"
+              className="bg-[#0A111F]/92 p-4 backdrop-blur-md min-[400px]:p-5 sm:p-8"
             >
                 <article className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
                   {/* Left 7 Columns: Narrative, Outcomes & Real SVG Tech Stack */}

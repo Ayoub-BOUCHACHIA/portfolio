@@ -9,7 +9,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative scroll-mt-28 py-20 sm:py-24"
+      className="relative scroll-mt-28 py-14 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollSectionHeader
@@ -20,7 +20,7 @@ export function Experience() {
           description="Scroll-linked timeline across enterprise BI infrastructure, Python backend engineering, Airflow ETL pipelines, and real-time Kafka streaming systems."
         />
 
-        <div className="mt-14 max-w-4xl">
+        <div className="mt-10 max-w-4xl sm:mt-14">
           <ExperienceTimeline experiences={experiences} />
         </div>
       </div>

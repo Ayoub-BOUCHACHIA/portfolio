@@ -9,11 +9,12 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { Activity, Radio } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowRight, Radio } from "lucide-react";
 import type { PipelineNodeData } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { TechLogo } from "@/components/TechIcons";
 import {
+  SPRING_LAYOUT,
   SPRING_SCROLL,
   useMotionPreferences,
 } from "@/components/motion/useMotionPreferences";
@@ -284,6 +285,7 @@ function DagNodeButton({
   onSelect,
   progress,
   staticMode,
+  compactReveal,
 }: {
   node: PipelineNodeData;
   index: number;
@@ -291,10 +293,11 @@ function DagNodeButton({
   onSelect: (index: number) => void;
   progress: MotionValue<number>;
   staticMode: boolean;
+  compactReveal: boolean;
 }) {
   const pos = NODE_LAYOUT[index] ?? NODE_LAYOUT[0];
-  const start = 0.54 + index * 0.06;
-  const end = Math.min(0.92, start + 0.2);
+  const start = compactReveal ? 0.14 + index * 0.08 : 0.54 + index * 0.06;
+  const end = Math.min(0.92, start + 0.22);
 
   const opacity = useTransform(progress, [start, end], [0, 1]);
   const scale = useTransform(progress, [start, end], [0.9, 1]);
@@ -358,6 +361,131 @@ interface HeroZelligeDagProps {
   nodes: PipelineNodeData[];
 }
 
+function MobileDagStage({
+  nodes,
+  activeIndex,
+  onSelect,
+  reduced,
+}: {
+  nodes: PipelineNodeData[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  reduced: boolean;
+}) {
+  const renderMobileNode = (node: PipelineNodeData, index: number) => {
+    const isSelected = index === activeIndex;
+    return (
+      <motion.button
+        key={node.id}
+        type="button"
+        initial={reduced ? false : { opacity: 0, y: 12, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ ...SPRING_LAYOUT, delay: index * 0.05 }}
+        onClick={() => onSelect(index)}
+        onFocus={() => onSelect(index)}
+        aria-pressed={isSelected}
+        className={`relative flex min-h-[88px] flex-col justify-between rounded-xl border bg-[#0A111F]/95 p-3 text-left transition-colors ${
+          isSelected
+            ? accentRingMap[node.accent]
+            : "border-white/10 active:border-white/25"
+        }`}
+      >
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#070B12]/85">
+              <TechLogo icon={node.icon} className="h-4 w-4" />
+            </span>
+            {node.secondaryIcon ? (
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#070B12]/65">
+                <TechLogo icon={node.secondaryIcon} className="h-3.5 w-3.5" />
+              </span>
+            ) : null}
+          </div>
+          <span className="rounded border border-[#D4A373]/30 bg-[#D4A373]/10 px-1.5 py-0.5 font-mono text-[9px] text-[#E6C39E]">
+            0{index + 1}
+          </span>
+        </div>
+
+        <div className="mt-2.5">
+          <p className="text-xs leading-snug font-semibold tracking-tight text-white">
+            {node.title}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] leading-snug text-slate-300/85">
+            {node.subtitle}
+          </p>
+        </div>
+      </motion.button>
+    );
+  };
+
+  return (
+    <div className="relative mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#070B12]/90 p-3 sm:hidden">
+      <div
+        aria-hidden="true"
+        className="bg-dag-canvas pointer-events-none absolute inset-0 opacity-85"
+      />
+
+      <div className="relative z-10 space-y-2.5">
+        {/* Row 1: Stage 01 -> Stage 02 */}
+        <div className="grid grid-cols-2 gap-2.5">
+          {nodes.slice(0, 2).map((node, idx) => renderMobileNode(node, idx))}
+        </div>
+
+        {/* Zellige Pipeline Flow Connector Strip */}
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-between px-2 py-0.5 font-mono text-[9px] text-slate-400"
+        >
+          <span className="inline-flex items-center gap-1 text-[#22D3EE]">
+            <span>01</span>
+            <ArrowRight className="h-2.5 w-2.5" />
+            <span>02</span>
+          </span>
+
+          <div className="mx-2 flex flex-1 items-center gap-2">
+            <span className="h-px flex-1 bg-gradient-to-r from-[#22D3EE]/40 to-[#D4A373]/50" />
+            <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none">
+              <rect
+                x="5"
+                y="5"
+                width="10"
+                height="10"
+                stroke="#D4A373"
+                strokeWidth="1.2"
+              />
+              <rect
+                x="5"
+                y="5"
+                width="10"
+                height="10"
+                transform="rotate(45 10 10)"
+                stroke="#22D3EE"
+                strokeWidth="1.2"
+              />
+              <circle cx="10" cy="10" r="1.6" fill="#34D399" />
+            </svg>
+            <span className="h-px flex-1 bg-gradient-to-r from-[#D4A373]/50 to-[#22D3EE]/40" />
+          </div>
+
+          <span className="inline-flex items-center gap-1 text-[#D4A373]">
+            <span>02</span>
+            <ArrowDownRight className="h-2.5 w-2.5" />
+            <span>03</span>
+            <ArrowRight className="h-2.5 w-2.5 text-[#22D3EE]" />
+            <span className="text-[#22D3EE]">04</span>
+          </span>
+        </div>
+
+        {/* Row 2: Stage 03 -> Stage 04 */}
+        <div className="grid grid-cols-2 gap-2.5">
+          {nodes.slice(2, 4).map((node, idx) => renderMobileNode(node, idx + 2))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const mobileCanvasRef = useRef<HTMLDivElement>(null);
@@ -373,10 +501,10 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
     offset: ["start start", "end end"],
   });
 
-  // Mobile natural scroll (no pinning; short smooth assembly as the canvas enters viewport)
+  // Unpinned tablet/mobile scroll (640px-767px) completes early while centered in view
   const { scrollYProgress: mobileProgress } = useScroll({
     target: mobileCanvasRef,
-    offset: ["start 92%", "center 52%"],
+    offset: ["start 96%", "start 48%"],
   });
 
   const activeRawProgress = isMobile ? mobileProgress : desktopProgress;
@@ -386,7 +514,7 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
   const cueAssembleOpacity = useTransform(smoothProgress, [0, 0.48, 0.62], [1, 1, 0]);
   const cueActiveOpacity = useTransform(smoothProgress, [0.52, 0.72], [0, 1]);
 
-  // Subtle counter-balanced depth parallax between Hero narrative & DAG stage
+  // Subtle counter-balanced depth parallax between Hero narrative & DAG stage (desktop pinned only)
   const leftY = useTransform(smoothProgress, [0, 1], [0, -22]);
   const leftScale = useTransform(smoothProgress, [0, 0.75, 1], [1, 1, 0.985]);
   const leftOpacity = useTransform(smoothProgress, [0, 0.78, 1], [1, 1, 0.9]);
@@ -402,11 +530,11 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
         className={
           isPinnedDesktop
             ? "md:sticky md:top-0 md:flex md:min-h-screen md:items-center md:pt-24 md:pb-12"
-            : "pt-28 pb-20 sm:pt-36 sm:pb-24"
+            : "pt-24 pb-16 sm:pt-32 sm:pb-24"
         }
       >
         <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 items-center gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Readable at 0px scroll with subtle scroll-linked depth parallax */}
             <motion.div
               style={
@@ -423,9 +551,9 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
             <motion.div
               ref={mobileCanvasRef}
               style={
-                shouldReduceMotion
-                  ? undefined
-                  : { y: stageY, scale: stageScale }
+                isPinnedDesktop
+                  ? { y: stageY, scale: stageScale }
+                  : undefined
               }
               className="relative will-change-transform lg:col-span-6"
             >
@@ -444,8 +572,8 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
                         live.architecture.dag
                       </p>
                       <p className="font-mono text-[10px] text-slate-300/80">
-                        {shouldReduceMotion
-                          ? "Select or focus any node to inspect telemetry"
+                        {shouldReduceMotion || isMobile
+                          ? "Tap or select any node to inspect telemetry"
                           : "Scroll to assemble Zellige geometry into pipeline"}
                       </p>
                     </div>
@@ -453,7 +581,7 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
 
                   {/* Phase Status Pill */}
                   <div className="relative flex h-6 items-center">
-                    {!shouldReduceMotion ? (
+                    {isPinnedDesktop ? (
                       <>
                         <motion.span
                           style={{ opacity: cueAssembleOpacity }}
@@ -479,8 +607,16 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
                   </div>
                 </div>
 
-                {/* SVG Zellige Morph + 4-Node DAG Stage */}
-                <div className="relative mt-4 aspect-[470/292] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070B12]/90">
+                {/* Dedicated Zero-Clipping Smartphone 2x2 Zellige Pipeline Stage (< 640px) */}
+                <MobileDagStage
+                  nodes={nodes}
+                  activeIndex={activeIndex}
+                  onSelect={setActiveIndex}
+                  reduced={shouldReduceMotion}
+                />
+
+                {/* SVG Zellige Morph + 4-Node DAG Stage (>= 640px) */}
+                <div className="relative mt-4 hidden aspect-[470/292] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070B12]/90 sm:block">
                   <div
                     aria-hidden="true"
                     className="bg-dag-canvas pointer-events-none absolute inset-0 opacity-85"
@@ -537,6 +673,7 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
                       onSelect={setActiveIndex}
                       progress={smoothProgress}
                       staticMode={shouldReduceMotion}
+                      compactReveal={isMobile}
                     />
                   ))}
                 </div>

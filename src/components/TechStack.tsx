@@ -71,7 +71,7 @@ function MarqueeTrack({
 
 export function TechStack() {
   const { marqueeRowOne, marqueeRowTwo, bentoStack } = portfolioData;
-  const { shouldReduceMotion } = useMotionPreferences();
+  const { shouldReduceMotion, isMobile } = useMotionPreferences();
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
   const marqueeRef = useRef<HTMLDivElement>(null);
 
@@ -80,13 +80,10 @@ export function TechStack() {
     offset: ["start end", "end start"],
   });
   const smoothMarquee = useSpring(marqueeScroll, SPRING_SCROLL);
-  const rowOneShift = useTransform(smoothMarquee, [0, 1], [38, -38]);
-  const rowTwoShift = useTransform(smoothMarquee, [0, 1], [-38, 38]);
-  const marqueeOpacity = useTransform(
-    smoothMarquee,
-    [0, 0.18, 0.82, 1],
-    [0.25, 1, 1, 0.45],
-  );
+  // Keep horizontal shifts <= 0 so the left edge never exposes a blank gap
+  const rowOneShift = useTransform(smoothMarquee, [0, 1], [0, -56]);
+  const rowTwoShift = useTransform(smoothMarquee, [0, 1], [-56, 0]);
+  const enableMarqueeParallax = !shouldReduceMotion && !isMobile;
 
   const visibleGroups =
     activeTab === "All"
@@ -97,7 +94,7 @@ export function TechStack() {
     <div
       role="group"
       aria-label="Filter technology matrix"
-      className="no-scrollbar flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-white/10 bg-[#0A111F]/75 p-1 backdrop-blur-sm"
+      className="no-scrollbar flex w-full max-w-full shrink-0 flex-nowrap items-center justify-between gap-1 overflow-x-auto rounded-2xl border border-white/10 bg-[#0A111F]/75 p-1 backdrop-blur-sm sm:w-auto sm:justify-start"
     >
       {FILTER_TABS.map((tab) => {
         const isActive = activeTab === tab;
@@ -107,7 +104,7 @@ export function TechStack() {
             type="button"
             onClick={() => setActiveTab(tab)}
             aria-pressed={isActive}
-            className={`relative shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+            className={`relative shrink-0 whitespace-nowrap rounded-xl px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors sm:px-3 sm:text-xs ${
               isActive ? "text-white" : "text-slate-300/80 hover:text-white"
             }`}
           >
@@ -131,7 +128,7 @@ export function TechStack() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="relative scroll-mt-28 py-20 sm:py-24"
+      className="relative scroll-mt-28 py-14 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollSectionHeader
@@ -143,31 +140,30 @@ export function TechStack() {
           rightSlot={filterControls}
         />
 
-        {/* Dual-Row Infinite SVG Logo Ticker with Scroll-Scrubbed Counter-Parallax */}
-        <motion.div
+        {/* Dual-Row Infinite SVG Logo Ticker (Counter-Parallax on Desktop, Pure CSS GPU on Mobile) */}
+        <div
           ref={marqueeRef}
-          style={shouldReduceMotion ? undefined : { opacity: marqueeOpacity }}
-          className="marquee-group relative mt-10 space-y-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="marquee-group relative mt-8 space-y-2 overflow-hidden sm:mt-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
         >
           <motion.div
-            style={shouldReduceMotion ? undefined : { x: rowOneShift }}
+            style={enableMarqueeParallax ? { x: rowOneShift } : undefined}
             className="will-change-transform"
           >
             <MarqueeTrack items={marqueeRowOne} direction="left" />
           </motion.div>
           <motion.div
-            style={shouldReduceMotion ? undefined : { x: rowTwoShift }}
+            style={enableMarqueeParallax ? { x: rowTwoShift } : undefined}
             className="will-change-transform"
           >
             <MarqueeTrack items={marqueeRowTwo} direction="right" />
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Asymmetric Filterable Bento Matrix with Scroll Depth Reveal + Spatial Reflow */}
         <motion.div
           layout={!shouldReduceMotion}
           transition={SPRING_LAYOUT}
-          className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
+          className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-12"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {visibleGroups.map((group, idx) => {
