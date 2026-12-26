@@ -386,6 +386,13 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
   const cueAssembleOpacity = useTransform(smoothProgress, [0, 0.48, 0.62], [1, 1, 0]);
   const cueActiveOpacity = useTransform(smoothProgress, [0.52, 0.72], [0, 1]);
 
+  // Subtle counter-balanced depth parallax between Hero narrative & DAG stage
+  const leftY = useTransform(smoothProgress, [0, 1], [0, -22]);
+  const leftScale = useTransform(smoothProgress, [0, 0.75, 1], [1, 1, 0.985]);
+  const leftOpacity = useTransform(smoothProgress, [0, 0.78, 1], [1, 1, 0.9]);
+  const stageY = useTransform(smoothProgress, [0, 0.55], [16, 0]);
+  const stageScale = useTransform(smoothProgress, [0, 0.55], [0.978, 1]);
+
   return (
     <div
       ref={trackRef}
@@ -400,11 +407,28 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
       >
         <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left Column: Static SSR HTML, 100% readable immediately at 0px scroll */}
-            <div className="lg:col-span-6">{leftColumn}</div>
+            {/* Left Column: Readable at 0px scroll with subtle scroll-linked depth parallax */}
+            <motion.div
+              style={
+                isPinnedDesktop
+                  ? { y: leftY, scale: leftScale, opacity: leftOpacity }
+                  : undefined
+              }
+              className="will-change-transform lg:col-span-6"
+            >
+              {leftColumn}
+            </motion.div>
 
             {/* Right Column: Reversible Zellige -> 4-Node DAG Stage */}
-            <div ref={mobileCanvasRef} className="relative lg:col-span-6">
+            <motion.div
+              ref={mobileCanvasRef}
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { y: stageY, scale: stageScale }
+              }
+              className="relative will-change-transform lg:col-span-6"
+            >
               <SpotlightCard
                 spotlightColor="rgba(34, 211, 238, 0.14)"
                 className="p-4 sm:p-6"
@@ -560,7 +584,7 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
                   </AnimatePresence>
                 </div>
               </SpotlightCard>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

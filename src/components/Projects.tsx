@@ -3,6 +3,7 @@ import { portfolioData } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { GitHubLogoIcon, TechLogo } from "@/components/TechIcons";
 import { ProjectMicroVisual } from "@/components/motion/ProjectMicroVisuals";
+import { ScrollSectionHeader } from "@/components/motion/ScrollChoreography";
 import { StickyProjectsDeck } from "@/components/motion/StickyProjectCard";
 
 export function Projects() {
@@ -15,23 +16,13 @@ export function Projects() {
       className="relative scroll-mt-28 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div>
-          <p className="font-mono text-xs font-medium tracking-widest uppercase">
-            <span className="text-[#D4A373]">02 //</span>{" "}
-            <span className="text-[#22D3EE]">Featured Architectures</span>
-          </p>
-          <h2
-            id="projects-heading"
-            className="mt-2 text-3xl font-bold tracking-tighter text-white sm:text-4xl"
-          >
-            Bespoke Data &amp; Cloud Systems Built for Production
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300/85 sm:text-base">
-            Interactive telemetry previews and pipeline blueprints spanning
-            enterprise BI, Kubernetes observability, real-time Kafka streaming,
-            and Apache NiFi orchestration.
-          </p>
-        </div>
+        <ScrollSectionHeader
+          indexLabel="02 //"
+          eyebrow="Featured Architectures"
+          headingId="projects-heading"
+          title="Bespoke Data & Cloud Systems Built for Production"
+          description="Interactive telemetry previews and pipeline blueprints spanning enterprise BI, Kubernetes observability, real-time Kafka streaming, and Apache NiFi orchestration."
+        />
 
         {/* Sticky Stacking Project Deck on Desktop; Clean Vertical Stack on Mobile */}
         <StickyProjectsDeck>

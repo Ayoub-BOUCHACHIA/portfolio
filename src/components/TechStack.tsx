@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import {
   type StackFilterCategory,
   type TechBadgeItem,
@@ -10,8 +16,14 @@ import {
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { TechLogo } from "@/components/TechIcons";
 import {
+  ScrollDepthCard,
+  ScrollSectionHeader,
+} from "@/components/motion/ScrollChoreography";
+import {
   SPRING_CRISP,
   SPRING_LAYOUT,
+  SPRING_SCROLL,
+  useMotionPreferences,
 } from "@/components/motion/useMotionPreferences";
 
 type FilterTab = "All" | StackFilterCategory;
@@ -59,13 +71,61 @@ function MarqueeTrack({
 
 export function TechStack() {
   const { marqueeRowOne, marqueeRowTwo, bentoStack } = portfolioData;
-  const shouldReduceMotion = useReducedMotion();
+  const { shouldReduceMotion } = useMotionPreferences();
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: marqueeScroll } = useScroll({
+    target: marqueeRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothMarquee = useSpring(marqueeScroll, SPRING_SCROLL);
+  const rowOneShift = useTransform(smoothMarquee, [0, 1], [38, -38]);
+  const rowTwoShift = useTransform(smoothMarquee, [0, 1], [-38, 38]);
+  const marqueeOpacity = useTransform(
+    smoothMarquee,
+    [0, 0.18, 0.82, 1],
+    [0.25, 1, 1, 0.45],
+  );
 
   const visibleGroups =
     activeTab === "All"
       ? bentoStack
       : bentoStack.filter((group) => group.category === activeTab);
+
+  const filterControls = (
+    <div
+      role="group"
+      aria-label="Filter technology matrix"
+      className="no-scrollbar flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-white/10 bg-[#0A111F]/75 p-1 backdrop-blur-sm"
+    >
+      {FILTER_TABS.map((tab) => {
+        const isActive = activeTab === tab;
+        return (
+          <button
+            key={tab}
+            type="button"
+            onClick={() => setActiveTab(tab)}
+            aria-pressed={isActive}
+            className={`relative shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+              isActive ? "text-white" : "text-slate-300/80 hover:text-white"
+            }`}
+          >
+            {isActive ? (
+              <motion.span
+                layoutId="activeStackFilter"
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : SPRING_CRISP
+                }
+                className="absolute inset-0 rounded-xl border border-[#22D3EE]/40 bg-gradient-to-r from-[#22D3EE]/20 to-[#D4A373]/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
+              />
+            ) : null}
+            <span className="relative z-10">{tab}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <section
@@ -74,75 +134,43 @@ export function TechStack() {
       className="relative scroll-mt-28 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Static SSR-Immediate Heading + Interactive Single-Line Filter Tabs (No Fade-Up) */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="min-w-0">
-            <p className="font-mono text-xs font-medium tracking-widest uppercase">
-              <span className="text-[#D4A373]">01 //</span>{" "}
-              <span className="text-[#22D3EE]">Technical Ecosystem</span>
-            </p>
-            <h2
-              id="stack-heading"
-              className="mt-2 text-3xl font-bold tracking-tighter text-white sm:text-4xl"
-            >
-              Production Stack &amp; Infrastructure Matrix
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300/85 sm:text-base">
-              Engineered around cloud-native ingestion, self-service Apache
-              Superset analytics, containerized Kubernetes operations, and
-              automated Python data services.
-            </p>
-          </div>
+        <ScrollSectionHeader
+          indexLabel="01 //"
+          eyebrow="Technical Ecosystem"
+          headingId="stack-heading"
+          title="Production Stack & Infrastructure Matrix"
+          description="Engineered around cloud-native ingestion, self-service Apache Superset analytics, containerized Kubernetes operations, and automated Python data services."
+          rightSlot={filterControls}
+        />
 
-          <div
-            role="group"
-            aria-label="Filter technology matrix"
-            className="no-scrollbar flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-white/10 bg-[#0A111F]/75 p-1 backdrop-blur-sm"
+        {/* Dual-Row Infinite SVG Logo Ticker with Scroll-Scrubbed Counter-Parallax */}
+        <motion.div
+          ref={marqueeRef}
+          style={shouldReduceMotion ? undefined : { opacity: marqueeOpacity }}
+          className="marquee-group relative mt-10 space-y-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        >
+          <motion.div
+            style={shouldReduceMotion ? undefined : { x: rowOneShift }}
+            className="will-change-transform"
           >
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  aria-pressed={isActive}
-                  className={`relative shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
-                    isActive
-                      ? "text-white"
-                      : "text-slate-300/80 hover:text-white"
-                  }`}
-                >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="activeStackFilter"
-                      transition={
-                        shouldReduceMotion ? { duration: 0 } : SPRING_CRISP
-                      }
-                      className="absolute inset-0 rounded-xl border border-[#22D3EE]/40 bg-gradient-to-r from-[#22D3EE]/20 to-[#D4A373]/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
-                    />
-                  ) : null}
-                  <span className="relative z-10">{tab}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+            <MarqueeTrack items={marqueeRowOne} direction="left" />
+          </motion.div>
+          <motion.div
+            style={shouldReduceMotion ? undefined : { x: rowTwoShift }}
+            className="will-change-transform"
+          >
+            <MarqueeTrack items={marqueeRowTwo} direction="right" />
+          </motion.div>
+        </motion.div>
 
-        {/* Dual-Row Infinite SVG Logo Ticker (CSS GPU Transform, Pause on Hover/Focus) */}
-        <div className="marquee-group mt-10 space-y-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <MarqueeTrack items={marqueeRowOne} direction="left" />
-          <MarqueeTrack items={marqueeRowTwo} direction="right" />
-        </div>
-
-        {/* Asymmetric Filterable Bento Matrix (Intentional Spatial Layout Reflow Only) */}
+        {/* Asymmetric Filterable Bento Matrix with Scroll Depth Reveal + Spatial Reflow */}
         <motion.div
           layout={!shouldReduceMotion}
           transition={SPRING_LAYOUT}
           className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
         >
           <AnimatePresence mode="popLayout" initial={false}>
-            {visibleGroups.map((group) => {
+            {visibleGroups.map((group, idx) => {
               const spanClass =
                 activeTab !== "All"
                   ? visibleGroups.length === 1
@@ -172,10 +200,11 @@ export function TechStack() {
                   }
                   className={spanClass}
                 >
-                  <SpotlightCard
-                    spotlightColor={group.spotlight}
-                    className="h-full p-5 sm:p-6"
-                  >
+                  <ScrollDepthCard index={idx} className="h-full">
+                    <SpotlightCard
+                      spotlightColor={group.spotlight}
+                      className="h-full p-5 sm:p-6"
+                    >
                     <div className="flex h-full flex-col justify-between">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -224,7 +253,8 @@ export function TechStack() {
                         ))}
                       </div>
                     </div>
-                  </SpotlightCard>
+                    </SpotlightCard>
+                  </ScrollDepthCard>
                 </motion.div>
               );
             })}

@@ -37,29 +37,44 @@ function ExperienceMilestone({
   reduced: boolean;
 }) {
   // Normalized threshold along the 0..1 rail at which the beam reaches this milestone
-  const threshold = total <= 1 ? 0 : (index / (total - 1)) * 0.86;
-  const windowStart = Math.max(0, threshold - 0.08);
-  const windowEnd = Math.min(1, threshold + 0.07);
+  const threshold = total <= 1 ? 0 : (index / (total - 1)) * 0.82;
+  const windowStart = Math.max(0, threshold - 0.12);
+  const windowEnd = Math.min(1, threshold + 0.1);
 
   const beaconScale = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0.84, 1.06],
+    [0.75, 1.08],
   );
   const beaconCoreOpacity = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0.22, 1],
+    [0.2, 1],
   );
   const haloOpacity = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0, 0.55],
+    [0, 0.6],
   );
   const cardOpacity = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0.72, 1],
+    [0.22, 1],
+  );
+  const cardY = useTransform(
+    railProgress,
+    [windowStart, windowEnd],
+    [28, 0],
+  );
+  const cardX = useTransform(
+    railProgress,
+    [windowStart, windowEnd],
+    [14, 0],
+  );
+  const cardScale = useTransform(
+    railProgress,
+    [windowStart, windowEnd],
+    [0.965, 1],
   );
 
   return (
@@ -68,30 +83,39 @@ function ExperienceMilestone({
       <motion.span
         aria-hidden="true"
         style={reduced ? { opacity: 0.4 } : { opacity: haloOpacity, scale: beaconScale }}
-        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${
-          item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
-        }`}
+        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
+          }`}
       />
 
       {/* Single Rail Beacon (No duplicate vertical line inside card) */}
       <motion.span
         aria-hidden="true"
         style={reduced ? undefined : { scale: beaconScale }}
-        className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${
-          item.current
+        className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${item.current
             ? "border-[#22D3EE] shadow-[0_0_14px_rgba(34,211,238,0.65)]"
             : "border-[#D4A373]/60"
-        }`}
+          }`}
       >
         <motion.span
           style={reduced ? undefined : { opacity: beaconCoreOpacity }}
-          className={`h-1.5 w-1.5 rotate-45 ${
-            item.current ? "bg-[#34D399]" : "bg-[#22D3EE]"
-          }`}
+          className={`h-1.5 w-1.5 rotate-45 ${item.current ? "bg-[#34D399]" : "bg-[#22D3EE]"
+            }`}
         />
       </motion.span>
 
-      <motion.div style={reduced ? undefined : { opacity: cardOpacity }}>
+      <motion.div
+        style={
+          reduced
+            ? undefined
+            : {
+              opacity: cardOpacity,
+              y: cardY,
+              x: cardX,
+              scale: cardScale,
+            }
+        }
+        className="origin-left will-change-transform"
+      >
         <SpotlightCard
           spotlightColor={
             item.current
@@ -232,7 +256,7 @@ export function ExperienceTimeline({
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
-    offset: ["start 72%", "end 82%"],
+    offset: ["start 85%", "end 78%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_SCROLL);

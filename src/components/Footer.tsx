@@ -3,6 +3,7 @@ import { portfolioData } from "@/data/portfolio";
 import { Magnetic, SpotlightCard } from "@/components/SpotlightCard";
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@/components/TechIcons";
 import {
+  ContactStageReveal,
   ContactZelligeStar,
   CopyEmailControl,
 } from "@/components/motion/ContactMotion";
@@ -17,10 +18,11 @@ export function Footer() {
       className="relative scroll-mt-28 pt-20 pb-14 sm:pt-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SpotlightCard
-          spotlightColor="rgba(34, 211, 238, 0.14)"
-          className="p-6 sm:p-10 lg:p-12"
-        >
+        <ContactStageReveal>
+          <SpotlightCard
+            spotlightColor="rgba(34, 211, 238, 0.14)"
+            className="p-6 sm:p-10 lg:p-12"
+          >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gradient-to-br from-[#22D3EE]/12 to-[#D4A373]/10 blur-3xl"
@@ -122,7 +124,8 @@ export function Footer() {
               </div>
             </div>
           </div>
-        </SpotlightCard>
+          </SpotlightCard>
+        </ContactStageReveal>
 
         {/* Bottom Signature Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">

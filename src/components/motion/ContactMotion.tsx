@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -23,7 +23,7 @@ export function ContactZelligeStar() {
   // Completes the 8-pointed Zellige star geometry as the user arrives at the bottom of the page
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 92%", "end 96%"],
+    offset: ["start 95%", "end 99%"],
   });
 
   const smooth = useSpring(scrollYProgress, SPRING_SCROLL);
@@ -118,6 +118,44 @@ export function ContactZelligeStar() {
           />
         </svg>
       </div>
+    </div>
+  );
+}
+
+export function ContactStageReveal({ children }: { children: ReactNode }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const { shouldReduceMotion, isMobile } = useMotionPreferences();
+
+  // Bottom-safe scroll window so 1.0 is guaranteed even on ultra-tall 1440p/4K viewports
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start 96%", "end 100%"],
+  });
+
+  const smooth = useSpring(scrollYProgress, SPRING_SCROLL);
+  const y = useTransform(smooth, [0, 1], [36, 0]);
+  const scale = useTransform(smooth, [0, 1], [0.96, 1]);
+  const opacity = useTransform(smooth, [0, 0.85], [0.18, 1]);
+  const rotateX = useTransform(smooth, [0, 1], [isMobile ? 0 : 4, 0]);
+
+  return (
+    <div ref={stageRef} className="relative">
+      <motion.div
+        style={
+          shouldReduceMotion
+            ? undefined
+            : {
+                y,
+                scale,
+                opacity,
+                rotateX,
+                transformPerspective: 1200,
+              }
+        }
+        className="origin-bottom will-change-transform"
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }
