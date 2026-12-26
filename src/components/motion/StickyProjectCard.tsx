@@ -81,7 +81,7 @@ export function StickyProjectsDeck({ children }: { children: ReactNode }) {
   const smoothDeckProgress = useSpring(scrollYProgress, SPRING_SCROLL);
 
   return (
-    <div ref={deckRef} className="mt-12 space-y-6 md:space-y-12 md:pb-8">
+    <div ref={deckRef} className="relative mt-12 space-y-6 md:space-y-12 md:pb-8">
       {items.map((child, index) => (
         <StickyStackItem
           key={index}

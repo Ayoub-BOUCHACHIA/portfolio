@@ -38,7 +38,7 @@ export function ContactZelligeStar() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="flex items-center gap-3"
+      className="relative flex items-center gap-3"
     >
       <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4A373]/25 bg-[#070B12]/85 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
         <svg viewBox="0 0 64 64" className="h-10 w-10" fill="none">

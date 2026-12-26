@@ -36,7 +36,7 @@ function ExperienceMilestone({
   onToggle: () => void;
   reduced: boolean;
 }) {
-  // Threshold along the 0..1 rail at which the beam crosses this milestone
+  // Normalized threshold along the 0..1 rail at which the beam reaches this milestone
   const threshold = total <= 1 ? 0 : (index / (total - 1)) * 0.86;
   const windowStart = Math.max(0, threshold - 0.08);
   const windowEnd = Math.min(1, threshold + 0.07);
@@ -44,34 +44,43 @@ function ExperienceMilestone({
   const beaconScale = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0.82, 1],
+    [0.84, 1.06],
   );
   const beaconCoreOpacity = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0.2, 1],
+    [0.22, 1],
   );
-  const activeBarScaleY = useTransform(
-    railProgress,
-    [windowStart, Math.min(1, windowEnd + 0.08)],
-    [0, 1],
-  );
-  const activeBarOpacity = useTransform(
+  const haloOpacity = useTransform(
     railProgress,
     [windowStart, windowEnd],
-    [0, 1],
+    [0, 0.55],
+  );
+  const cardOpacity = useTransform(
+    railProgress,
+    [windowStart, windowEnd],
+    [0.72, 1],
   );
 
   return (
     <li className="relative">
-      {/* Zellige Diamond / Beacon on Vertical Rail (Activates as Beam Passes) */}
+      {/* Outer Glow Halo on the Rail Beacon as Beam Passes */}
+      <motion.span
+        aria-hidden="true"
+        style={reduced ? { opacity: 0.4 } : { opacity: haloOpacity, scale: beaconScale }}
+        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${
+          item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
+        }`}
+      />
+
+      {/* Single Rail Beacon (No duplicate vertical line inside card) */}
       <motion.span
         aria-hidden="true"
         style={reduced ? undefined : { scale: beaconScale }}
         className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${
           item.current
             ? "border-[#22D3EE] shadow-[0_0_14px_rgba(34,211,238,0.65)]"
-            : "border-[#D4A373]/55"
+            : "border-[#D4A373]/60"
         }`}
       >
         <motion.span
@@ -82,141 +91,128 @@ function ExperienceMilestone({
         />
       </motion.span>
 
-      <SpotlightCard
-        spotlightColor={
-          item.current
-            ? "rgba(34, 211, 238, 0.13)"
-            : "rgba(212, 163, 115, 0.11)"
-        }
-        className="p-5 sm:p-6"
-      >
-        {/* Left-edge activation indicator bar driven purely by transform: scaleY + opacity */}
-        <motion.span
-          aria-hidden="true"
-          style={
-            reduced
-              ? { scaleY: 1, opacity: 0.85 }
-              : { scaleY: activeBarScaleY, opacity: activeBarOpacity }
-          }
-          className={`pointer-events-none absolute top-4 bottom-4 left-0 w-[2px] origin-top rounded-full ${
+      <motion.div style={reduced ? undefined : { opacity: cardOpacity }}>
+        <SpotlightCard
+          spotlightColor={
             item.current
-              ? "bg-gradient-to-b from-[#34D399] to-[#22D3EE]"
-              : "bg-gradient-to-b from-[#22D3EE] to-[#D4A373]"
-          }`}
-        />
+              ? "rgba(34, 211, 238, 0.13)"
+              : "rgba(212, 163, 115, 0.11)"
+          }
+          className="p-5 sm:p-6"
+        >
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-lg font-bold tracking-tight text-white">
+                  {item.role}
+                </h3>
+                {item.current ? (
+                  <span className="rounded-full border border-[#34D399]/35 bg-[#34D399]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#34D399]">
+                    CURRENT
+                  </span>
+                ) : null}
+              </div>
 
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-bold tracking-tight text-white">
-                {item.role}
-              </h3>
-              {item.current ? (
-                <span className="rounded-full border border-[#34D399]/35 bg-[#34D399]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#34D399]">
-                  CURRENT
+              <p className="mt-1 text-sm font-medium text-[#22D3EE]">
+                {item.company}
+                <span className="mx-2 text-slate-500">/</span>
+                <span className="font-normal text-slate-300/85">
+                  {item.employmentType}
                 </span>
-              ) : null}
+              </p>
             </div>
 
-            <p className="mt-1 text-sm font-medium text-[#22D3EE]">
-              {item.company}
-              <span className="mx-2 text-slate-500">/</span>
-              <span className="font-normal text-slate-300/85">
-                {item.employmentType}
+            <div className="flex flex-col gap-1 font-mono text-xs text-slate-300 sm:items-end">
+              <span className="inline-flex items-center gap-1.5 text-slate-200">
+                <Calendar
+                  className="h-3.5 w-3.5 text-[#D4A373]"
+                  aria-hidden="true"
+                />
+                <span>{item.period}</span>
               </span>
-            </p>
+              <span className="inline-flex items-center gap-1.5 text-slate-300/80">
+                <MapPin
+                  className="h-3.5 w-3.5 text-[#D4A373]/80"
+                  aria-hidden="true"
+                />
+                <span>{item.location}</span>
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1 font-mono text-xs text-slate-300 sm:items-end">
-            <span className="inline-flex items-center gap-1.5 text-slate-200">
-              <Calendar
-                className="h-3.5 w-3.5 text-[#D4A373]"
-                aria-hidden="true"
-              />
-              <span>{item.period}</span>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-md border border-[#D4A373]/25 bg-[#D4A373]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#F3D5B5]">
+              {item.impactBadge}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-slate-300/80">
-              <MapPin
-                className="h-3.5 w-3.5 text-[#D4A373]/80"
-                aria-hidden="true"
-              />
-              <span>{item.location}</span>
-            </span>
+
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={isExpanded}
+              aria-controls={`outcomes-${item.id}`}
+              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#070B12]/70 px-3 py-1 font-mono text-[11px] text-slate-200 transition-colors hover:border-[#22D3EE]/40 hover:text-white"
+            >
+              <span>
+                {isExpanded
+                  ? "Hide outcomes"
+                  : `Inspect outcomes (${item.highlights.length})`}
+              </span>
+              <motion.span
+                animate={{ rotate: isExpanded ? 180 : 0 }}
+                transition={reduced ? { duration: 0 } : SPRING_CRISP}
+                className="inline-flex"
+              >
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
-        </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-md border border-[#D4A373]/25 bg-[#D4A373]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#F3D5B5]">
-            {item.impactBadge}
-          </span>
+          <p className="mt-3 text-sm leading-relaxed text-slate-200/90">
+            {item.summary}
+          </p>
 
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={isExpanded}
-            aria-controls={`outcomes-${item.id}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#070B12]/70 px-3 py-1 font-mono text-[11px] text-slate-200 transition-colors hover:border-[#22D3EE]/40 hover:text-white"
+          <AnimatePresence initial={false}>
+            {isExpanded ? (
+              <motion.div
+                id={`outcomes-${item.id}`}
+                initial={reduced ? false : { opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? undefined : { opacity: 0, y: -4 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.18 }}
+              >
+                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                  {item.highlights.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-200/90 sm:text-sm"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
+          <ul
+            aria-label={`Technologies at ${item.company}`}
+            className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4"
           >
-            <span>
-              {isExpanded
-                ? "Hide outcomes"
-                : `Inspect outcomes (${item.highlights.length})`}
-            </span>
-            <motion.span
-              animate={{ rotate: isExpanded ? 180 : 0 }}
-              transition={reduced ? { duration: 0 } : SPRING_CRISP}
-              className="inline-flex"
-            >
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </motion.span>
-          </button>
-        </div>
-
-        <p className="mt-3 text-sm leading-relaxed text-slate-200/90">
-          {item.summary}
-        </p>
-
-        <AnimatePresence initial={false}>
-          {isExpanded ? (
-            <motion.div
-              id={`outcomes-${item.id}`}
-              initial={reduced ? false : { opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -4 }}
-              transition={reduced ? { duration: 0 } : { duration: 0.18 }}
-            >
-              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
-                {item.highlights.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-200/90 sm:text-sm"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]"
-                    />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-
-        <ul
-          aria-label={`Technologies at ${item.company}`}
-          className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4"
-        >
-          {item.techStack.map((tech) => (
-            <li key={tech.name}>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#070B12]/80 px-2.5 py-1 font-mono text-[11px] text-slate-200">
-                <TechLogo icon={tech.icon} className="h-3.5 w-3.5" />
-                <span>{tech.name}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </SpotlightCard>
+            {item.techStack.map((tech) => (
+              <li key={tech.name}>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#070B12]/80 px-2.5 py-1 font-mono text-[11px] text-slate-200">
+                  <TechLogo icon={tech.icon} className="h-3.5 w-3.5" />
+                  <span>{tech.name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </SpotlightCard>
+      </motion.div>
     </li>
   );
 }

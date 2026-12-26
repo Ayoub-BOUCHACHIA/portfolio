@@ -27,30 +27,52 @@ export function Navbar() {
 
   useEffect(() => {
     const ids = navigation.map((item) => item.href.replace("#", ""));
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (elements.length === 0) return;
+    const updateActiveSection = () => {
+      rafId = 0;
+      const elements = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (elements.length === 0) return;
 
-        if (visible[0]?.target.id) {
-          setActiveSection(`#${visible[0].target.id}`);
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 64;
+
+      if (nearBottom) {
+        const lastHref = `#${elements[elements.length - 1].id}`;
+        setActiveSection((prev) => (prev === lastHref ? prev : lastHref));
+        return;
+      }
+
+      const triggerLine = window.innerHeight * 0.34;
+      let currentId = elements[0].id;
+
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= triggerLine) {
+          currentId = el.id;
         }
-      },
-      {
-        rootMargin: "-22% 0px -55% 0px",
-        threshold: [0.1, 0.3, 0.6],
-      },
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const nextHref = `#${currentId}`;
+      setActiveSection((prev) => (prev === nextHref ? prev : nextHref));
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
   }, [navigation]);
 
   useEffect(() => {

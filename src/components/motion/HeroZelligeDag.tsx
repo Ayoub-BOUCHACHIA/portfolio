@@ -404,7 +404,7 @@ export function HeroZelligeDag({ leftColumn, nodes }: HeroZelligeDagProps) {
             <div className="lg:col-span-6">{leftColumn}</div>
 
             {/* Right Column: Reversible Zellige -> 4-Node DAG Stage */}
-            <div ref={mobileCanvasRef} className="lg:col-span-6">
+            <div ref={mobileCanvasRef} className="relative lg:col-span-6">
               <SpotlightCard
                 spotlightColor="rgba(34, 211, 238, 0.14)"
                 className="p-4 sm:p-6"
