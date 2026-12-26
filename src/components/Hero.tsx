@@ -81,17 +81,17 @@ export function Hero() {
       aria-labelledby="hero-display-heading"
       className="relative scroll-mt-28"
     >
-      {/* Subtle Algerian Zellige Geometric SVG Tessellation Masked Radially into #070B12 */}
+      {/* Decorative background layer clipped to the section width so the 880px glow never widens the page on phones */}
       <div
         aria-hidden="true"
-        className="bg-zellige-hero pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_82%_72%_at_50%_22%,#000_36%,transparent_95%)]"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {/* Subtle Algerian Zellige Geometric SVG Tessellation Masked Radially into #070B12 */}
+        <div className="bg-zellige-hero absolute inset-0 [mask-image:radial-gradient(ellipse_82%_72%_at_50%_22%,#000_36%,transparent_95%)]" />
 
-      {/* Ambient Slow Ceramic Turquoise & Warm Brass Glow */}
-      <div
-        aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute top-0 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#22D3EE]/12 via-[#1E3A8A]/20 to-[#D4A373]/10 blur-[115px]"
-      />
+        {/* Ambient Slow Ceramic Turquoise & Warm Brass Glow */}
+        <div className="animate-aurora absolute top-0 left-1/2 h-[480px] w-[880px] max-w-none -translate-x-1/2 rounded-full bg-gradient-to-r from-[#22D3EE]/12 via-[#1E3A8A]/20 to-[#D4A373]/10 blur-[115px]" />
+      </div>
 
       <HeroZelligeDag leftColumn={leftColumn} nodes={heroPipeline} />
     </section>
