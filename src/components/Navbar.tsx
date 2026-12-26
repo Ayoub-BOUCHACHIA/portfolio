@@ -122,7 +122,7 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setActiveSection(item.href)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                     isActive
                       ? "text-white"
                       : "text-slate-300/80 hover:text-white"
