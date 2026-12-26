@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   type StackFilterCategory,
   type TechBadgeItem,
@@ -9,6 +9,10 @@ import {
 } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { TechLogo } from "@/components/TechIcons";
+import {
+  SPRING_CRISP,
+  SPRING_LAYOUT,
+} from "@/components/motion/useMotionPreferences";
 
 type FilterTab = "All" | StackFilterCategory;
 
@@ -55,6 +59,7 @@ function MarqueeTrack({
 
 export function TechStack() {
   const { marqueeRowOne, marqueeRowTwo, bentoStack } = portfolioData;
+  const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
 
   const visibleGroups =
@@ -69,14 +74,8 @@ export function TechStack() {
       className="relative scroll-mt-28 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading + Non-Wrapping Single-Line Filter Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ type: "spring", stiffness: 240, damping: 26 }}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
-        >
+        {/* Static SSR-Immediate Heading + Interactive Single-Line Filter Tabs (No Fade-Up) */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="min-w-0">
             <p className="font-mono text-xs font-medium tracking-widest uppercase">
               <span className="text-[#D4A373]">01 //</span>{" "}
@@ -95,7 +94,6 @@ export function TechStack() {
             </p>
           </div>
 
-          {/* Single-Line Filter Tabs (whitespace-nowrap + compact padding) */}
           <div
             role="group"
             aria-label="Filter technology matrix"
@@ -118,11 +116,9 @@ export function TechStack() {
                   {isActive ? (
                     <motion.span
                       layoutId="activeStackFilter"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
+                      transition={
+                        shouldReduceMotion ? { duration: 0 } : SPRING_CRISP
+                      }
                       className="absolute inset-0 rounded-xl border border-[#22D3EE]/40 bg-gradient-to-r from-[#22D3EE]/20 to-[#D4A373]/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
                     />
                   ) : null}
@@ -131,31 +127,21 @@ export function TechStack() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Dual-Row Infinite SVG Logo Ticker (Pause on Hover) */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            type: "spring",
-            stiffness: 230,
-            damping: 26,
-            delay: 0.08,
-          }}
-          className="marquee-group mt-10 space-y-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-        >
+        {/* Dual-Row Infinite SVG Logo Ticker (CSS GPU Transform, Pause on Hover/Focus) */}
+        <div className="marquee-group mt-10 space-y-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <MarqueeTrack items={marqueeRowOne} direction="left" />
           <MarqueeTrack items={marqueeRowTwo} direction="right" />
-        </motion.div>
+        </div>
 
-        {/* Asymmetric Filterable Bento Matrix (7-col / 5-col Spans, Zero Truncation) */}
+        {/* Asymmetric Filterable Bento Matrix (Intentional Spatial Layout Reflow Only) */}
         <motion.div
-          layout
+          layout={!shouldReduceMotion}
+          transition={SPRING_LAYOUT}
           className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
         >
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {visibleGroups.map((group) => {
               const spanClass =
                 activeTab !== "All"
@@ -169,15 +155,21 @@ export function TechStack() {
               return (
                 <motion.div
                   key={group.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.97, y: 16 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -10 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 28,
-                  }}
+                  layout={!shouldReduceMotion}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, scale: 0.96 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.96 }
+                  }
+                  transition={
+                    shouldReduceMotion ? { duration: 0.12 } : SPRING_LAYOUT
+                  }
                   className={spanClass}
                 >
                   <SpotlightCard
@@ -203,7 +195,6 @@ export function TechStack() {
                         </p>
                       </div>
 
-                      {/* Tactile Tool Tiles with Real Vector SVGs & Full Non-Truncated Labels */}
                       <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-2">
                         {group.tools.map((tool) => (
                           <div

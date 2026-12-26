@@ -1,21 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { Magnetic } from "@/components/SpotlightCard";
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@/components/TechIcons";
+import { SPRING_CRISP } from "@/components/motion/useMotionPreferences";
 
 export function Navbar() {
   const { profile, navigation } = portfolioData;
+  const shouldReduceMotion = useReducedMotion();
   const [activeSection, setActiveSection] = useState<string>("#about");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -62,20 +65,17 @@ export function Navbar() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <motion.div
-        initial={{ y: -24, opacity: 0 }}
+        initial={false}
         animate={{
-          y: 0,
-          opacity: 1,
-          scale: scrolled ? 0.988 : 1,
+          scale: shouldReduceMotion ? 1 : scrolled ? 0.985 : 1,
         }}
-        transition={{ type: "spring", stiffness: 320, damping: 28 }}
-        className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between rounded-full border transition-all duration-300 ${
+        transition={SPRING_CRISP}
+        className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between rounded-full border transition-colors duration-300 ${
           scrolled
             ? "border-white/15 bg-[#0B0F17]/85 px-3.5 py-2 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_20px_50px_rgba(3,7,18,0.82)]"
             : "border-white/10 bg-[#0B0F17]/72 px-4 py-2.5 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.09),0_14px_38px_rgba(3,7,18,0.6)] sm:px-5"
         }`}
       >
-        {/* Monogram + Name */}
         <Magnetic strength={0.18}>
           <a
             href="#about"
@@ -88,7 +88,6 @@ export function Navbar() {
           </a>
         </Magnetic>
 
-        {/* Desktop Floating Pill Tabs with layoutId="activeNav" */}
         <nav
           aria-label="Primary"
           className="hidden items-center gap-0.5 rounded-full border border-white/[0.07] bg-[#070B12]/60 p-1 md:flex"
@@ -110,11 +109,9 @@ export function Navbar() {
                   {isActive ? (
                     <motion.span
                       layoutId="activeNav"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
+                      transition={
+                        shouldReduceMotion ? { duration: 0 } : SPRING_CRISP
+                      }
                       className="absolute inset-0 rounded-full border border-[#22D3EE]/35 bg-gradient-to-r from-[#22D3EE]/20 via-white/[0.05] to-[#D4A373]/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14)]"
                     />
                   ) : null}
@@ -125,9 +122,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Actions: Magnetic Socials + Glowing Resume / CV CTA */}
         <div className="hidden items-center gap-2 md:flex">
-          <Magnetic strength={0.25}>
+          <Magnetic strength={0.22}>
             <a
               href={profile.githubUrl}
               target="_blank"
@@ -139,7 +135,7 @@ export function Navbar() {
             </a>
           </Magnetic>
 
-          <Magnetic strength={0.25}>
+          <Magnetic strength={0.22}>
             <a
               href={profile.linkedinUrl}
               target="_blank"
@@ -151,7 +147,7 @@ export function Navbar() {
             </a>
           </Magnetic>
 
-          <Magnetic strength={0.2}>
+          <Magnetic strength={0.18}>
             <a
               href={profile.cvUrl}
               download="Ayoub_Bouchachia_CV.pdf"
@@ -163,7 +159,6 @@ export function Navbar() {
           </Magnetic>
         </div>
 
-        {/* Mobile Menu Trigger */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -180,15 +175,14 @@ export function Navbar() {
         </button>
       </motion.div>
 
-      {/* Mobile Floating Frosted Sheet */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
             id="mobile-pill-menu"
-            initial={{ opacity: 0, y: -10, scale: 0.97 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+            transition={SPRING_CRISP}
             className="pointer-events-auto absolute top-16 right-4 left-4 mx-auto max-w-md rounded-3xl border border-white/10 bg-[#0B0F17]/95 p-4 backdrop-blur-xl shadow-2xl md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1">

@@ -4,11 +4,11 @@ export function ZelligeDivider() {
       aria-hidden="true"
       className="mx-auto flex max-w-6xl items-center justify-center gap-4 px-4 sm:px-6 lg:px-8"
     >
-      {/* Left gradient hairline */}
-      <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/10 to-[#D4A373]/40" />
+      {/* Left gradient hairline (CSS scroll-driven scaleX from center with @supports fallback) */}
+      <div className="zellige-divider-line h-px flex-1 origin-right bg-gradient-to-r from-transparent via-white/10 to-[#D4A373]/40" />
 
       {/* Centered 8-pointed Rub el Hizb geometric Zellige star */}
-      <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D4A373]/25 bg-[#0A111F]/90 shadow-[0_0_16px_rgba(212,163,115,0.12)]">
+      <div className="zellige-divider-star flex h-7 w-7 items-center justify-center rounded-full border border-[#D4A373]/25 bg-[#0A111F]/90 shadow-[0_0_16px_rgba(212,163,115,0.12)]">
         <svg
           viewBox="0 0 24 24"
           className="h-4 w-4"
@@ -39,7 +39,7 @@ export function ZelligeDivider() {
       </div>
 
       {/* Right gradient hairline */}
-      <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/10 to-[#D4A373]/40" />
+      <div className="zellige-divider-line h-px flex-1 origin-left bg-gradient-to-l from-transparent via-white/10 to-[#D4A373]/40" />
     </div>
   );
 }

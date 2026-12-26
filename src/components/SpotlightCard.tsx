@@ -5,8 +5,9 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
-} from "framer-motion";
+} from "motion/react";
 
 interface SpotlightCardProps {
   children: ReactNode;
@@ -19,10 +20,12 @@ export function SpotlightCard({
   className = "",
   spotlightColor = "rgba(34, 211, 238, 0.11)",
 }: SpotlightCardProps) {
+  const shouldReduceMotion = useReducedMotion();
   const mouseX = useMotionValue(-400);
   const mouseY = useMotionValue(-400);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
     const rect = event.currentTarget.getBoundingClientRect();
     mouseX.set(event.clientX - rect.left);
     mouseY.set(event.clientY - rect.top);
@@ -47,7 +50,7 @@ export function SpotlightCard({
         className="bg-zellige-card pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 [mask-image:radial-gradient(ellipse_85%_80%_at_80%_15%,#000_25%,transparent_90%)]"
       />
 
-      {/* Cursor-following radial spotlight */}
+      {/* Cursor-following radial spotlight (GPU opacity + CSS variable background, 0 React re-renders) */}
       <motion.div
         aria-hidden="true"
         style={{ background: spotlightBackground }}
@@ -67,17 +70,20 @@ interface MagneticProps {
 
 export function Magnetic({
   children,
-  strength = 0.24,
+  strength = 0.22,
   className = "",
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
 
-  const x = useSpring(rawX, { stiffness: 260, damping: 18, mass: 0.35 });
-  const y = useSpring(rawY, { stiffness: 260, damping: 18, mass: 0.35 });
+  const x = useSpring(rawX, { stiffness: 280, damping: 26, mass: 0.35 });
+  const y = useSpring(rawY, { stiffness: 280, damping: 26, mass: 0.35 });
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

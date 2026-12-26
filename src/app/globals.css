@@ -33,7 +33,7 @@ body {
   color: #f8fafc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -56,7 +56,7 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='0.8'%3E%3Crect x='18' y='18' width='28' height='28' stroke='%2322D3EE' stroke-opacity='0.065'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' stroke='%23D4A373' stroke-opacity='0.06'/%3E%3Cpath d='M0 32H12.2M51.8 32H64M32 0V12.2M32 51.8V64' stroke='%2322D3EE' stroke-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Subtle micro-grid for technical telemetry canvases (live.architecture.dag) */
+/* Subtle micro-grid for technical telemetry canvases */
 .bg-dag-canvas {
   background-size: 42px 42px;
   background-image:
@@ -106,11 +106,53 @@ body {
 }
 
 .marquee-group:hover .animate-marquee-left,
-.marquee-group:hover .animate-marquee-right {
+.marquee-group:hover .animate-marquee-right,
+.marquee-group:focus-within .animate-marquee-left,
+.marquee-group:focus-within .animate-marquee-right {
   animation-play-state: paused;
 }
 
-/* Hide horizontal scrollbar on compact filter bars if needed on very narrow screens */
+/*
+ * Native CSS Scroll-Driven Animations for Zellige dividers
+ * Graceful static fallback when animation-timeline: view() is unsupported or reduced-motion is set
+ */
+@keyframes zellige-line-expand {
+  from {
+    transform: scaleX(0.15);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zellige-star-settle {
+  from {
+    transform: scale(0.84) rotate(-22.5deg);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .zellige-divider-line {
+      animation: zellige-line-expand linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 38%;
+    }
+    .zellige-divider-star {
+      animation: zellige-star-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 38%;
+    }
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
