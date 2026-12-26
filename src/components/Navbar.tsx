@@ -92,7 +92,7 @@ export function Navbar() {
           scale: shouldReduceMotion ? 1 : scrolled ? 0.985 : 1,
         }}
         transition={SPRING_CRISP}
-        className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between rounded-full border transition-colors duration-300 ${
+        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border transition-colors duration-300 ${
           scrolled
             ? "border-white/15 bg-[#0B0F17]/85 px-3.5 py-2 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_20px_50px_rgba(3,7,18,0.82)]"
             : "border-white/10 bg-[#0B0F17]/72 px-4 py-2.5 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.09),0_14px_38px_rgba(3,7,18,0.6)] sm:px-5"
@@ -101,12 +101,14 @@ export function Navbar() {
         <Magnetic strength={0.18}>
           <a
             href="#about"
-            className="flex items-center gap-2.5 rounded-full pr-2 text-sm font-semibold tracking-tight text-white"
+            className="flex items-center gap-2.5 rounded-full pr-1 text-sm font-semibold tracking-tight text-white lg:pr-2"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D4A373]/35 bg-gradient-to-br from-[#22D3EE]/20 via-[#0A111F] to-[#D4A373]/20 font-mono text-xs font-bold text-[#22D3EE] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14)]">
               AB
             </span>
-            <span className="hidden sm:inline">{profile.shortName}</span>
+            <span className="hidden sm:inline md:hidden lg:inline">
+              {profile.shortName}
+            </span>
           </a>
         </Magnetic>
 
@@ -122,7 +124,7 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setActiveSection(item.href)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors lg:px-3 ${
                     isActive
                       ? "text-white"
                       : "text-slate-300/80 hover:text-white"
@@ -176,7 +178,9 @@ export function Navbar() {
               className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#22D3EE]/40 bg-gradient-to-r from-[#22D3EE]/20 to-[#0A111F] px-3.5 font-mono text-xs font-medium text-cyan-100 shadow-[0_0_20px_rgba(34,211,238,0.18),inset_0_1px_0_0_rgba(255,255,255,0.15)] transition-all hover:border-[#22D3EE]/70 hover:shadow-[0_0_26px_rgba(34,211,238,0.34)] hover:text-white"
             >
               <Download className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-              <span>Resume / CV</span>
+              <span>
+                Resume<span className="hidden lg:inline"> / CV</span>
+              </span>
             </a>
           </Magnetic>
         </div>
