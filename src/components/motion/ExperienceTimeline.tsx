@@ -68,23 +68,26 @@ function ExperienceMilestone({
       <motion.span
         aria-hidden="true"
         style={reduced ? { opacity: 0.4 } : { opacity: haloOpacity, scale: beaconScale }}
-        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
-          }`}
+        className={`pointer-events-none absolute top-[18px] -left-[39px] h-7 w-7 rounded-full blur-[6px] sm:-left-[47px] ${
+          item.current ? "bg-[#34D399]/50" : "bg-[#22D3EE]/45"
+        }`}
       />
 
       {/* Single Rail Beacon (No duplicate vertical line inside card) */}
       <motion.span
         aria-hidden="true"
         style={reduced ? undefined : { scale: beaconScale }}
-        className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${item.current
+        className={`absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border bg-[#070B12] sm:-left-[41px] ${
+          item.current
             ? "border-[#22D3EE] shadow-[0_0_14px_rgba(34,211,238,0.65)]"
             : "border-[#D4A373]/60"
-          }`}
+        }`}
       >
         <motion.span
           style={reduced ? undefined : { opacity: beaconCoreOpacity }}
-          className={`h-1.5 w-1.5 rotate-45 ${item.current ? "bg-[#34D399]" : "bg-[#22D3EE]"
-            }`}
+          className={`h-1.5 w-1.5 rotate-45 ${
+            item.current ? "bg-[#34D399]" : "bg-[#22D3EE]"
+          }`}
         />
       </motion.span>
 
