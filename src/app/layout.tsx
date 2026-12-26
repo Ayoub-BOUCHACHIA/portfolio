@@ -75,9 +75,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#070B12] font-sans text-slate-100 antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#070B12] font-sans text-slate-100 antialiased"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:border focus:border-[#22D3EE]/60 focus:bg-[#0A111F] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#22D3EE]"

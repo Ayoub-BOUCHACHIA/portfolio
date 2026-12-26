@@ -23,9 +23,11 @@ export const SPRING_SCROLL = {
 
 export function useMotionPreferences() {
   const prefersReduced = useReducedMotion();
+  const [hydrated, setHydrated] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setHydrated(true);
     const media = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobile(media.matches);
     update();
@@ -34,7 +36,7 @@ export function useMotionPreferences() {
   }, []);
 
   return {
-    shouldReduceMotion: Boolean(prefersReduced),
-    isMobile,
+    shouldReduceMotion: hydrated ? Boolean(prefersReduced) : false,
+    isMobile: hydrated ? isMobile : false,
   };
 }
